@@ -3,3 +3,6 @@
 !.env.example
 node_modules/
 .DS_Store
+demo/source/frames/
+demo/source/preview_*.png
+demo/source/palette.png

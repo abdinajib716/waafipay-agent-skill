@@ -50,6 +50,7 @@ Read `references/api-purchase-schema.md` before defining models, DTOs, or reques
    - **Approved**: mark `PAID`; store `params.transactionId`, `params.merchantCharges`, `responseId`, `txAmount`; then fulfil the order. Do this in one DB transaction.
    - **Declined / cancelled / expired**: mark `FAILED` or `CANCELLED`; store `responseCode`, `errorCode`, `responseMsg`. Show the user a clear message; allow a new attempt with a **new** `referenceId`.
    - **Unknown outcome** (network error, client timeout, 5xx, unparsable body): do **not** mark `FAILED` and do **not** retry the charge. Leave it `PENDING`/`UNKNOWN`, flag it for manual reconciliation against the WaafiPay merchant dashboard by `referenceId`, and tell the user to check their wallet balance before retrying.
+   - **Front-end UX while waiting**: after the customer taps Pay, show a blocking "Check your phone to confirm the payment" state. The customer approves a USSD prompt on their handset (e.g. *"Ma hubtaa in aad u direeso $1.00 <Merchant>? 1. Haa 2. Maya"*) and then enters their wallet PIN there. The PIN never passes through your app or server, so never build a PIN field.
 6. **Verify response integrity**: confirm `params.referenceId` equals what you sent and `params.txAmount` equals the requested amount before marking `PAID`. If they differ, mark for review instead.
 7. **Errors to the client**: return a generic, localized-friendly message plus a stable internal error code. Never return raw gateway payloads or credentials to the client.
 

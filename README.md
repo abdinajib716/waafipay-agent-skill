@@ -4,6 +4,14 @@ An open-standard **Agent Skill (`SKILL.md`)** that teaches AI coding agents (Cla
 
 Covers EVC Plus, ZAAD, Sahal, Waafi Wallet and bank-account payments.
 
+## Demo
+
+![WaafiPay API_PURCHASE demo: checkout, USSD confirmation, PIN, approved payment](demo/waafipay-demo.gif)
+
+A simulated end-to-end purchase: the customer picks a wallet (EVC Plus · Hormuud, ZAAD · Telesom, Sahal · Golis, Jeeb · Somnet), enters `252619821172`, confirms the USSD prompt *"Ma hubtaa in aad u direeso $1.00 Cajiib Demo Store?"* with **1. Haa**, enters the PIN, and the payment is approved (`responseCode: "2001"`, `state: "APPROVED"`). Full-quality video: [`demo/waafipay-demo.mp4`](demo/waafipay-demo.mp4).
+
+> The demo is a simulation with sample data. No real API call or payment is made.
+
 ## What's inside
 
 | Path | Purpose |
@@ -15,6 +23,7 @@ Covers EVC Plus, ZAAD, Sahal, Waafi Wallet and bank-account payments.
 | `scripts/validate-waafi-payload.mjs` | Validates a payload before sending |
 | `assets/sample-payload.json` | Dummy-credential sample request |
 | `tests/` | Tests for the scripts (`npm test`) |
+| `demo/` | Demo video (MP4 + GIF) and the source scene used to render it |
 
 ## Built-in safety rules
 
