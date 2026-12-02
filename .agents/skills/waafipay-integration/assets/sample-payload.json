@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "requestId": "6f1c2a40-7a53-4a2e-9d07-3f1b2f0f9a11",
+  "timestamp": "2026-11-26 14:00:00.000",
+  "channelName": "WEB",
+  "serviceName": "API_PURCHASE",
+  "serviceParams": {
+    "merchantUid": "DUMMY_MERCHANT_UID",
+    "apiUserId": "DUMMY_API_USER_ID",
+    "apiKey": "DUMMY_API_KEY",
+    "paymentMethod": "mwallet_account",
+    "payerInfo": { "accountNo": "252618827482" },
+    "transactionInfo": {
+      "referenceId": "ORD-12334",
+      "invoiceId": "INV-7896504",
+      "amount": 1.0,
+      "currency": "USD",
+      "description": "Order ORD-12334"
+    }
+  }
+}

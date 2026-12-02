@@ -1,0 +1,13 @@
+{
+  "name": "waafipay-agent-skill",
+  "version": "1.1.0",
+  "description": "Agent Skill that teaches AI coding agents to integrate WaafiPay API_PURCHASE into any backend stack.",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "author": "Abdinajib Mohamed Karshe",
+  "scripts": {
+    "test": "node --test tests/scripts.test.mjs"
+  },
+  "keywords": ["waafipay", "agent-skill", "evc-plus", "zaad", "sahal", "mobile-money", "somalia"]
+}
